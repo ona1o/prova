@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nachhilfe</title>
+
+    <!-- Google Font: Pinyon Script -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f2f1f4;
+            color: #2e2e2e;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #6f549e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: transparent;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 24px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 60px 24px;
+        }
+
+        section {
+            display: none;
+            background-color: white;
+            padding: 48px 56px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* Only headings use Pinyon Script */
+        section h2 {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 30px;
+            color: #3a2a57;
+            margin-bottom: 16px;
+        }
+
+        /* Paragraphs stay in Arial */
+        section p {
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+        /* ===== Über mich SECTION ===== */
+        #mehr {
+            display: none; /* hide by default */
+            flex-wrap: wrap;
+            gap: 40px;
+            background-color: #f2f1f4;
+            padding: 60px 24px;
+        }
+
+        #mehr .images, #mehr .text {
+            flex: 1 1 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #mehr .images img {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        #mehr .text h2 {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 36px;
+            color: #3a2a57;
+            margin-bottom: 16px;
+        }
+
+        #mehr .text p {
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* ===== COOKIE BANNER ===== */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            border-top: 1px solid #ddd;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(100%);
+            visibility: hidden;
+            transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
+        }
+
+        .cookie-banner.show {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .cookie-banner button {
+            background-color: #6f549e;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            font-size: 14px;
+            padding: 24px;
+            color: #555;
+        }
+
+        footer a {
+            color: #3a2a57;
+            text-decoration: none;
+            margin: 0 8px;
+            cursor: pointer;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            main {
+                padding: 40px 16px;
+            }
+
+            section {
+                padding: 32px 24px;
+            }
+
+            #mehr h2 {
+                font-size: 28px;
+            }
+
+            #mehr p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #mehr {
+                gap: 24px;
+                padding: 30px 12px;
+            }
+
+            #mehr h2 {
+                font-size: 24px;
+            }
+
+            #mehr p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav-container">
+        <img src="logo1.png" alt="Logo" class="logo">
+
+        <nav>
+            <a onclick="showSection('info')">Info</a>
+            <a onclick="showSection('kontakt')">Kontakt</a>
+            <a onclick="showSection('preise')">Preise</a>
+            <a onclick="showSection('news')">News</a>
+            <a onclick="showSection('mehr')">Über mich</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Info -->
+    <section id="info" class="active">
+        <h2>Info</h2>
+        <p>
+            Individuelle und professionelle Nachhilfe für Schülerinnen und Schüler.
+            Geduldig, strukturiert und zielorientiert – für nachhaltigen Lernerfolg.
+        </p>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt">
+        <h2>Kontakt</h2>
+        <p>
+            Kontaktieren Sie mich gerne per E-Mail oder Telefon.
+            Ich freue mich auf Ihre Anfrage.
+        </p>
+    </section>
+
+    <!-- Preise -->
+    <section id="preise">
+        <h2>Preise</h2>
+        <p>
+            Faire und transparente Preise.
+            Gerne informiere ich Sie persönlich über mein Angebot.
+        </p>
+    </section>
+
+    <!-- News -->
+    <section id="news">
+        <h2>News</h2>
+        <p>
+            Aktuelle Informationen zu freien Plätzen und Neuigkeiten.
+        </p>
+    </section>
+
+    <!-- Über mich -->
+    <section id="mehr">
+        <div class="images">
+            <img src="image.png.png" alt="Über mich 1">
+            <img src="logo1.png" alt="Über mich 2">
+        </div>
+
+        <div class="text">
+            <div>
+                <h2>Hallo! Ich bin Filda</h2>
+                <p>
+                    Ich bin engagierte Nachhilferin mit Erfahrung im Einzelunterricht. 
+                    Mir ist wichtig, individuell auf jedes Kind einzugehen und ihnen zu helfen, ihr volles Potenzial zu entfalten.
+                </p>
+            </div>
+            <div>
+                <p>
+                    Meine Leidenschaft ist es, Lernen interessant, effektiv und motivierend zu gestalten. 
+                    Ich glaube daran, dass jeder Schüler seine eigenen Stärken hat – und ich helfe ihnen, diese zu entdecken!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impressum -->
+    <section id="impressum">
+        <h2>Impressum</h2>
+        <p>
+            <strong>Angaben gemäß § 5 TMG:</strong><br>
+            Name: [Dein Name]<br>
+            Adresse: [Deine Straße, PLZ, Stadt]<br>
+            Telefon: [Deine Telefonnummer]<br>
+            E-Mail: [Deine E-Mail-Adresse]<br><br>
+
+            Berufsbezeichnung: Nachhilfelehrerin (in Deutschland)<br><br>
+
+            Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:<br>
+            [Dein Name, gleiche Adresse]<br><br>
+
+            <strong>Haftungsausschluss:</strong><br>
+            Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. 
+            Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.
+        </p>
+    </section>
+
+    <!-- Datenschutz -->
+    <section id="datenschutz">
+        <h2>Datenschutzerklärung</h2>
+        <p>
+            <strong>1. Allgemeine Hinweise</strong><br>
+            Der Schutz Ihrer persönlichen Daten ist uns sehr wichtig. Personenbezogene Daten werden nur im gesetzlich zulässigen Umfang erhoben.<br><br>
+
+            <strong>2. Erhebung und Verarbeitung personenbezogener Daten</strong><br>
+            Personenbezogene Daten werden nur erhoben, wenn Sie uns diese freiwillig mitteilen, z. B. über das Kontaktformular oder per E-Mail. Folgende Daten können dabei anfallen:<br>
+            - Name des Absenders<br>
+            - Kontaktinformationen (E-Mail-Adresse, Telefonnummer)<br>
+            - Inhalte Ihrer Nachricht, wie z. B. gewünschtes Fach, Terminwünsche oder besondere Hinweise<br>
+            Diese Daten werden ausschließlich für die Bearbeitung Ihrer Anfrage verwendet.<br><br>
+
+            <strong>3. Verwendung personenbezogener Daten</strong><br>
+            Ihre Daten werden nicht an Dritte weitergegeben, außer wenn gesetzlich vorgeschrieben. Sie dienen nur zur Bearbeitung Ihrer Anfragen und zur Kontaktaufnahme.<br><br>
+
+            <strong>4. Cookies</strong><br>
+            Unsere Website verwendet Cookies, um die Benutzerfreundlichkeit zu verbessern. Cookies speichern keine personenbezogenen Daten. Durch die Annahme der Cookies stimmen Sie deren Verwendung zu.<br><br>
+
+            <strong>5. Ihre Rechte</strong><br>
+            Sie haben das Recht auf:<br>
+            - Auskunft über die von uns gespeicherten Daten<br>
+            - Berichtigung unrichtiger Daten<br>
+            - Löschung oder Einschränkung der Verarbeitung Ihrer Daten<br>
+            - Widerspruch gegen die Verarbeitung<br>
+            - Datenübertragbarkeit<br>
+            Bitte kontaktieren Sie uns unter der oben angegebenen E-Mail-Adresse, wenn Sie eines dieser Rechte ausüben möchten.<br><br>
+
+            <strong>6. Sicherheit</strong><br>
+            Wir verwenden technische und organisatorische Sicherheitsmaßnahmen, um Ihre Daten vor unbefugtem Zugriff zu schützen.<br><br>
+
+            <strong>7. Änderungen der Datenschutzerklärung</strong><br>
+            Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <a onclick="showSection('impressum')">Impressum</a> |
+    <a onclick="showSection('datenschutz')">Datenschutz</a>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+    <span>
+        Diese Website verwendet Cookies, um die Benutzerfreundlichkeit zu verbessern.
+        Weitere Informationen finden Sie in der Datenschutzerklärung.
+    </span>
+    <button onclick="acceptCookies()">Akzeptieren</button>
+</div>
+
+<script>
+    function showSection(id) {
+        const sections = document.querySelectorAll("main section");
+        sections.forEach(section => section.classList.remove("active"));
+
+        // Show selected section
+        document.getElementById(id).classList.add("active");
+
+        // Only show #mehr content when Über mich is active
+        if (id === "mehr") {
+            document.getElementById("mehr").style.display = "flex";
+        } else {
+            document.getElementById("mehr").style.display = "none";
+        }
+
+        window.scrollTo(0, 0);
+    }
+
+    function acceptCookies() {
+        const banner = document.getElementById("cookieBanner");
+        banner.classList.remove("show");
+        localStorage.setItem("cookiesAccepted", "true");
+    }
+
+    window.addEventListener("load", function() {
+        const banner = document.getElementById("cookieBanner");
+        if (!localStorage.getItem("cookiesAccepted")) {
+            setTimeout(function() {
+                banner.classList.add("show");
+            }, 3000);
+        } else {
+            banner.style.display = "none";
+        }
+
+        // Hide Über mich initially
+        document.getElementById("mehr").style.display = "none";
+    });
+</script>
+
+</body>
+</html>
+
+
+
